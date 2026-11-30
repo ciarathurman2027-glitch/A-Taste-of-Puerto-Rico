@@ -3,111 +3,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Taste of Puerto Rico</title>
+<meta name="description" content="Explore Puerto Rican dishes and the family story behind Papa's Cache Sabroso in Humboldt Park, Chicago.">
+<title>A Taste of Puerto Rico | Food, Family & Tradition</title>
 <style>
-:root{--blue:#0b3a75;--red:#d62839;--white:#fff;--cream:#f8fbff;--ink:#18263a}
+:root{--blue:#0755a4;--red:#e32636;--ink:#20242b;--muted:#68717d;--paper:#fbf8f2;--line:#e8e1d7;--gold:#d6a84f}
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--cream)}
-header{text-align:center;padding:48px 20px 28px;background:linear-gradient(180deg,#0b3a75 0 12px,#fff 12px 24px,#d62839 24px 36px,#fff 36px 48px,#0b3a75 48px 60px,#f8fbff 60px)}
-.eyebrow{font:bold 12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--blue)}
-h1{margin:10px 0 8px;color:var(--blue);font-size:clamp(2rem,6vw,3.5rem)}
-header p{max-width:620px;margin:0 auto;font:16px/1.6 Arial,sans-serif}
-main{width:min(1000px,92%);margin:32px auto 60px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit}
+.site-header{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.header-inner{width:min(1160px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 0}
+.brand{font-family:Georgia,serif;font-weight:bold;font-size:1.15rem;letter-spacing:.2px;color:var(--blue);text-decoration:none}
+.brand-mark{display:inline-flex;gap:3px;margin-right:9px;vertical-align:middle}
+.brand-mark i{display:block;width:5px;height:19px;border-radius:3px;background:var(--red)}
+.brand-mark i:nth-child(2){background:var(--blue)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-size:.88rem;font-weight:700;color:#3e4651}
+nav a:hover{color:var(--red)}
+.hero{background:#fff;padding:65px 4% 54px;text-align:center}
+.kicker,.eyebrow{font-size:.72rem;letter-spacing:2.1px;text-transform:uppercase;font-weight:800;color:var(--red)}
+.hero h1{font:clamp(2.6rem,7vw,5.3rem)/.98 Georgia,serif;color:var(--blue);max-width:900px;margin:18px auto}
+.hero p{max-width:690px;margin:18px auto 0;color:var(--muted);font-size:1.08rem;line-height:1.7}
+.hero-rule{height:5px;width:74px;background:linear-gradient(90deg,var(--red) 0 33%,#fff 33% 66%,var(--blue) 66%);margin:28px auto 0;border:1px solid #e7e7e7}
+.section{width:min(1160px,92%);margin:0 auto;padding:66px 0}
+.section-heading{text-align:center;max-width:700px;margin:0 auto 35px}
+.section-heading h2{font:clamp(2rem,4vw,3.1rem)/1.05 Georgia,serif;color:var(--blue);margin:10px 0}
+.section-heading p{color:var(--muted);line-height:1.65;margin:0}
+.explore-layout{display:grid;grid-template-columns:minmax(280px,1fr) minmax(300px,.92fr);gap:44px;align-items:center}
 .wheel-area{text-align:center}
-.pointer{width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:25px solid var(--red);margin:0 auto -2px;position:relative;z-index:2}
-.wheel-wrap{width:min(390px,85vw);aspect-ratio:1;margin:auto;position:relative}
-canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 12px #0002)}
-.center{position:absolute;inset:39%;border-radius:50%;background:var(--white);border:5px solid var(--blue);display:grid;place-items:center;color:var(--blue);font:bold 13px Arial,sans-serif;text-align:center;pointer-events:none}
-button{border:0;border-radius:30px;padding:14px 28px;margin-top:22px;background:var(--blue);color:white;font:bold 15px Arial,sans-serif;cursor:pointer}
-button:hover{background:var(--red)}
-.hint{font:13px Arial,sans-serif;color:#6d626b;margin-top:12px}
-.dish-card{background:white;border-radius:20px;padding:28px;box-shadow:0 8px 28px #40234012;min-height:270px}
-.dish-card .tag{color:var(--blue);font:bold 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:1.5px}
-.dish-card h2{color:var(--blue);margin:10px 0;font-size:2rem}
-.dish-card p{font:16px/1.7 Arial,sans-serif;margin:0}
-.dish-card .prompt{color:#756b73;font-style:italic}
-.dish-list{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px}
-.dish-list button{margin:0;padding:10px 16px;background:#e8eef8;color:var(--blue);font-size:13px}
-.dish-list button:hover,.dish-list button:focus{background:var(--red);color:white}
-footer{text-align:center;padding:22px;color:#756b73;font:12px Arial,sans-serif}
-@media(max-width:720px){main{grid-template-columns:1fr;gap:22px}.dish-card{min-height:0}}
+.wheel-wrap{width:min(78vw,460px);aspect-ratio:1;margin:0 auto;position:relative}
+.wheel{width:100%;height:100%;border-radius:50%;border:9px solid var(--blue);background:conic-gradient(var(--red) 0deg 60deg,#fff 60deg 120deg,var(--blue) 120deg 180deg,var(--red) 180deg 240deg,#fff 240deg 300deg,var(--blue) 300deg 360deg);box-shadow:0 15px 35px #0b2b5020;position:relative;overflow:hidden;transition:transform 4s cubic-bezier(.12,.75,.12,1)}
+.wheel:after{content:"";position:absolute;left:50%;top:50%;width:18%;height:18%;transform:translate(-50%,-50%);background:#fff;border:6px solid var(--red);border-radius:50%;box-shadow:0 2px 8px #0002}
+.slice-label{position:absolute;left:50%;top:50%;width:42%;transform-origin:0 0;font:bold clamp(10px,1.6vw,15px)/1.15 Arial,sans-serif;text-align:center;color:var(--ink);text-shadow:0 1px 0 #ffffffb0}
+.slice-label:nth-child(1){transform:rotate(30deg) translate(18px,-50%)}
+.slice-label:nth-child(2){transform:rotate(90deg) translate(18px,-50%)}
+.slice-label:nth-child(3){transform:rotate(150deg) translate(18px,-50%)}
+.slice-label:nth-child(4){transform:rotate(210deg) translate(18px,-50%)}
+.slice-label:nth-child(5){transform:rotate(270deg) translate(18px,-50%)}
+.slice-label:nth-child(6){transform:rotate(330deg) translate(18px,-50%)}
+.pointer{position:absolute;z-index:2;top:-7px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid var(--red);filter:drop-shadow(0 2px 2px #0003)}
+button{cursor:pointer;border:0;border-radius:999px;background:var(--red);color:#fff;padding:13px 25px;font-weight:800;font-size:.92rem;box-shadow:0 5px 14px #ed1c2430}
+button:hover{background:#bd1725}
+.spin{margin-top:22px;min-width:160px}
+.hint{font-size:.82rem;color:var(--muted);margin:13px 0 0}
+.details{background:#fff;border:1px solid var(--line);border-top:7px solid var(--red);border-radius:16px;padding:25px;box-shadow:0 12px 30px #0b2b500d}
+.eyebrow{font-size:.68rem;letter-spacing:1.8px}
+.details h3{font:2rem/1.05 Georgia,serif;color:var(--blue);margin:10px 0}
+.dish-photo{display:block;width:100%;height:235px;object-fit:cover;border-radius:10px;margin:17px 0 8px;background:#eef3fa}
+.photo-credit{font-size:.7rem;color:#818995;margin:0 0 14px}
+.photo-credit a{color:var(--blue)}
+#description{font-size:1rem;line-height:1.7;color:#46505c;margin:0}
+.choose{margin-top:24px}
+.choose h4{font-size:.73rem;text-transform:uppercase;letter-spacing:1.4px;color:var(--blue);margin:0 0 12px}
+.dish-buttons{display:flex;flex-wrap:wrap;gap:9px}
+.dish-buttons button{background:#edf2f8;color:var(--blue);box-shadow:none;padding:10px 13px;font-size:.78rem}
+.dish-buttons button:hover,.dish-buttons button.active{background:var(--blue);color:#fff}
+.story-band{background:#102d50;color:#fff}
+.story-band-inner{width:min(1160px,92%);margin:auto;padding:58px 0;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.story-band h2{font:clamp(2rem,4vw,3.2rem)/1.05 Georgia,serif;margin:8px 0 10px}
+.story-band p{max-width:700px;color:#dce5ef;line-height:1.7;margin:0}
+.story-band .kicker{color:#f2b7bd}
+.story-link{display:inline-block;text-decoration:none;background:#fff;color:var(--blue);font-weight:800;padding:14px 22px;border-radius:999px;white-space:nowrap}
+.story-link:hover{background:#f8e9e9}
+.article{background:#fff}
+.article-wrap{width:min(900px,92%);margin:auto;padding:70px 0 82px}
+.article-top{text-align:center;max-width:800px;margin:0 auto 34px}
+.article-top h2{font:clamp(2.5rem,6vw,4.7rem)/.98 Georgia,serif;letter-spacing:-1.4px;color:var(--blue);margin:16px 0}
+.deck{font:1.18rem/1.65 Georgia,serif;color:#555f6c;max-width:740px;margin:0 auto 19px}
+.byline{font-size:.78rem;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#424b57}
+.lead-photo{width:100%;height:min(58vw,510px);min-height:260px;object-fit:cover;display:block;border-radius:3px}
+.caption{font-size:.73rem;line-height:1.5;color:#77808a;margin:9px 0 34px}
+.article-body{max-width:690px;margin:auto;font:1.12rem/1.85 Georgia,serif;color:#343b44}
+.article-body p{margin:0 0 22px}
+.article-body .dropcap:first-letter{float:left;font:4.1rem/.8 Georgia,serif;color:var(--red);padding:8px 9px 0 0}
+.article-photo{width:100%;height:auto;max-height:470px;object-fit:cover;display:block;margin:36px 0 8px}
+.pullquote{border-left:5px solid var(--red);padding:7px 0 7px 22px;margin:34px 0;font:italic 1.55rem/1.4 Georgia,serif;color:var(--blue)}
+.article-end{height:5px;width:80px;background:linear-gradient(90deg,var(--red) 0 33%,#fff 33% 66%,var(--blue) 66%);margin:42px auto 0;border:1px solid #eee}
+footer{background:#102d50;color:#dce5ef;text-align:center;padding:26px 16px;font-size:.76rem;letter-spacing:.4px}
+@media(max-width:780px){.header-inner{flex-direction:column;gap:12px}nav{gap:17px}.explore-layout{grid-template-columns:1fr;gap:28px}.details{max-width:620px;margin:auto}.story-band-inner{grid-template-columns:1fr;text-align:center}.story-band p{margin:auto}.story-link{justify-self:center}.section{padding:48px 0}.article-wrap{padding:52px 0 62px}}
+@media(max-width:430px){nav{gap:12px}nav a{font-size:.78rem}.hero{padding:48px 5% 42px}.details{padding:19px}.dish-photo{height:205px}.article-body{font-size:1.04rem}}
 </style>
 </head>
 <body>
-<header>
-<div class="eyebrow">A food story from Humboldt Park</div>
-<h1>A Taste of Puerto Rico</h1>
-<p>Spin the wheel to discover dishes that bring Puerto Rican flavor and food traditions to the table at Papa's Cache Sabroso.</p>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span>A Taste of Puerto Rico</a>
+    <nav aria-label="Main navigation">
+      <a href="#explore">Explore the Food</a>
+      <a href="#story">Read the Story</a>
+    </nav>
+  </div>
 </header>
-<main>
-<section class="wheel-area" aria-label="Interactive food wheel">
-<div class="pointer"></div>
-<div class="wheel-wrap">
-<canvas id="wheel" width="700" height="700" aria-label="Wheel with six food dishes"></canvas>
-<div class="center">TASTE<br>THE<br>ISLAND</div>
-</div>
-<button id="spin">Spin the wheel</button>
-<div class="hint">Or choose a dish below to learn more.</div>
+
+<section class="hero" id="top">
+  <div class="kicker">Humboldt Park · Chicago</div>
+  <h1>A Taste of Puerto Rico</h1>
+  <p>Explore the flavors, family traditions and stories that keep Puerto Rican food culture alive in Chicago. Spin the wheel or choose a dish to get started.</p>
+  <div class="hero-rule"></div>
 </section>
-<section class="dish-card" aria-live="polite">
-<div class="tag">Your dish discovery</div>
-<h2 id="dish-title">Ready to explore?</h2>
-<p id="dish-description" class="prompt">Spin the wheel or choose one of the dishes below to see what's cooking.</p>
+
+<section class="section" id="explore">
+  <div class="section-heading">
+    <div class="kicker">A little flavor, a lot of history</div>
+    <h2>What's on the Menu?</h2>
+    <p>From arroz con gandules to the Chicago-born jibarito, discover six dishes connected to Puerto Rican food traditions.</p>
+  </div>
+  <div class="explore-layout">
+    <section class="wheel-area" aria-label="Interactive food wheel">
+      <div class="wheel-wrap">
+        <div class="pointer"></div>
+        <div class="wheel" id="wheel">
+          <div class="slice-label">Arroz con<br>Gandules</div><div class="slice-label">Jibarito</div><div class="slice-label">Pollo Chon</div><div class="slice-label">Tostones</div><div class="slice-label">Chuletas<br>Fritas</div><div class="slice-label">Yuca</div>
+        </div>
+      </div>
+      <button class="spin" id="spin" type="button">Spin the wheel</button>
+      <p class="hint">Or choose a dish below to explore it directly.</p>
+    </section>
+    <section>
+      <article class="details" aria-live="polite">
+        <div class="eyebrow">A dish to discover</div>
+        <h3 id="dish-name">Choose a dish</h3>
+        <img class="dish-photo" id="dish-photo" src="https://s3.us-east-2.amazonaws.com/pfimg1/013/49/36/49360625730f898f174b18afe3b7bc11_500x500.jpg" alt="Arroz con gandules, Puerto Rican rice with pigeon peas">
+        <p class="photo-credit" id="photo-credit">Photo: <a href="https://www.punchfork.com/recipe/Arroz-Con-Gandules-Puerto-Rican-Rice-with-Pigeon-Peas-Serious-Eats" target="_blank" rel="noopener noreferrer">Punchfork</a></p>
+        <p id="description">Spin the wheel or select one of the dishes below to learn a little more about it.</p>
+      </article>
+      <div class="choose">
+        <h4>Choose a dish</h4>
+        <div class="dish-buttons" id="dish-buttons"></div>
+      </div>
+    </section>
+  </div>
 </section>
-<nav class="dish-list" aria-label="Choose a dish">
-<button data-index="0">Arroz con Gandules</button>
-<button data-index="1">Jibarito</button>
-<button data-index="2">Pollo Chon</button>
-<button data-index="3">Tostones</button>
-<button data-index="4">Chuletas Fritas</button>
-<button data-index="5">Yuca</button>
-</nav>
-</main>
-<footer>Created as an interactive journalism prototype.</footer>
+
+<section class="story-band" id="story">
+  <div class="story-band-inner">
+    <div>
+      <div class="kicker">Beyond the plate</div>
+      <h2>Meet the Man Behind the Magic</h2>
+      <p>At Papa's Cache Sabroso, Victor “Papa Pollo” Garcia brings together bold flavors, family and a belief that Puerto Rican food can travel far beyond the island.</p>
+    </div>
+    <a class="story-link" href="#article">Read the Story&nbsp; →</a>
+  </div>
+</section>
+
+<article class="article" id="article">
+  <div class="article-wrap">
+    <header class="article-top">
+      <div class="kicker">A Humboldt Park food story</div>
+      <h2>The Magic Behind Papa's Puerto Rican Kitchen</h2>
+      <p class="deck">At Papa’s Cache Sabroso in Humboldt Park, Victor “Papa Pollo” Garcia serves more than traditional Puerto Rican dishes. Through family recipes, signature flavors and a love for cooking, he keeps his culture alive one plate at a time.</p>
+      <p class="byline">By CiCi Thurman</p>
+    </header>
+
+    <img class="lead-photo" src="images/humboldt-park-flags.jpeg" alt="The red steel Puerto Rican flags sculpture arches over a street in Humboldt Park, Chicago.">
+    <p class="caption">The Puerto Rican flag sculpture is a landmark in Humboldt Park, a neighborhood with deep Puerto Rican roots. Photo by CiCi Thurman.</p>
+
+    <div class="article-body">
+      <p class="dropcap">When Victor “Papa Pollo” Garcia is asked how he gives his chicken the flavor of pork without using any meat, his answer is simple: “Magic.”</p>
+      <p>Garcia, 72, has spent decades perfecting the flavors that keep customers coming back to Papa’s Cache Sabroso in Humboldt Park. His rotisserie-style chicken, known as Pollo Chon, is seasoned to taste like pork, without containing any. His arroz con gandules is also prepared without meat, giving customers who don't eat meat an opportunity to enjoy the Puerto Rican dish.</p>
+      <p>For Garcia, cooking is more than following a recipe. It is about tradition, family and making food with love.</p>
+
+      <figure>
+        <img class="article-photo" src="images/victor-papa-garcia.jpeg" alt="Victor “Papa Pollo” Garcia waves from the entrance of Papa's Cache Sabroso.">
+        <figcaption class="caption">Victor “Papa Pollo” Garcia, owner of Papa’s Cache Sabroso in Humboldt Park. Photo by CiCi Thurman.</figcaption>
+      </figure>
+
+      <p>Garcia was born in Puerto Rico and moved to Humboldt Park when he was 2 years old. His introduction to the restaurant business came through his older brother, “Johnny Taco,” who owned El Cache Sabroso. Garcia said his brother operated 14 restaurants during the 1970s and taught him how to cook.</p>
+      <p>When Garcia opened Papa’s Cache Sabroso in 2002, he wanted something different from his brother’s restaurant. He felt the menu at El Cache Sabroso had too many options and wanted to offer a more condensed selection.</p>
+      <p>Garcia considers the chicken dinner the most important item on his menu. He also recommends the chicken jibarito. He compared the jibarito to a hot dog, explaining that everyone seems to be making one. His chicken, however, is what he believes sets his restaurant apart.</p>
+
+      <figure>
+        <img class="article-photo" src="images/pollo-chon-rotisserie-chicken.jpeg" alt="Whole chickens roast on a rotisserie over an open flame.">
+        <figcaption class="caption">Rotisserie chicken cooking at Papa’s Cache Sabroso. Photo by CiCi Thurman.</figcaption>
+      </figure>
+
+      <p>Family is the heart of the restaurant. Garcia has 12 grandchildren and 13 great-grandchildren, and his wife has been by his side for 47 years. “My wife is my life,” he said.</p>
+      <p>Their daughter, Veronica Berroa, 42, has worked at the restaurant since she was 17. For Berroa, continuing her family’s work is deeply personal.</p>
+      <div class="pullquote">“It means everything to me to carry on my family’s legacy.”</div>
+      <p>She wants customers to feel comfortable the moment they walk through the door. “My home is your home,” Berroa said.</p>
+      <p>Whether they come for the chicken, arroz con gandules or maduros, customers find a place that feels like home.</p>
+      <p>Like Gizelle Vele, a 20-year-old college student whose father once worked at the restaurant. Vele visits nearly every two weeks and considers it her favorite place to eat. “The food is yummy, I can’t live without the maduros,” she said. Her usual order is a two-piece chicken dinner with arroz con gandules and maduros.</p>
+      <p>Garcia hopes younger generations will develop a stronger appreciation for cooking and put more effort into learning how to prepare food. He believes Puerto Rican cuisine is not defined solely by where a dish is made.</p>
+      <p>Opinions may vary, he said, but a dish can still be Puerto Rican when it uses traditional spices and is made with love.</p>
+      <p>Garcia thinks a Puerto Rican dish is not limited to the island. It lives in the recipes people carry with them, the flavors they preserve and the families who continue to share them.</p>
+      <p>At Papa’s Cache Sabroso, that tradition is still being served, one plate at a time.</p>
+      <div class="article-end"></div>
+    </div>
+  </div>
+</article>
+
+<footer>A Taste of Puerto Rico · An interactive food and culture experience · By CiCi Thurman</footer>
+
 <script>
-const dishes=[
-{name:"Arroz con Gandules",color:"#d62839",description:"A Puerto Rican staple made with rice, pigeon peas, and a mix of seasonings."},
-{name:"Jibarito",color:"#ffffff",description:"A Chicago favorite with Puerto Rican roots. Instead of bread, this sandwich uses crispy fried plantains. It's usually packed with meat, lettuce, tomato, cheese, and garlic sauce."},
-{name:"Pollo Chon",color:"#0b3a75",description:"One of Papa's signature dishes. It's rotisserie chicken seasoned with a special blend that gives it that familiar, savory lechón flavor."},
-{name:"Tostones",color:"#d62839",description:"Green plantains sliced, smashed and fried until golden and crispy."},
-{name:"Chuletas Fritas",color:"#ffffff",description:"Fried pork chops seasoned and marinated with garlic, herbs, sofrito and other Puerto Rican spices."},
-{name:"Yuca",color:"#0b3a75",description:"Yuca, also known as cassava, is a root vegetable with a soft, slightly chewy texture when cooked. It's delicious served with garlic sauce or sautéed onions."}
+const dishes = [
+  {name:"Arroz con Gandules",description:"A Puerto Rican staple made with rice, pigeon peas, and a mix of seasonings.",image:"https://s3.us-east-2.amazonaws.com/pfimg1/013/49/36/49360625730f898f174b18afe3b7bc11_500x500.jpg",alt:"Arroz con gandules, Puerto Rican rice with pigeon peas",credit:"Punchfork",source:"https://www.punchfork.com/recipe/Arroz-Con-Gandules-Puerto-Rican-Rice-with-Pigeon-Peas-Serious-Eats"},
+  {name:"Jibarito",description:"A Chicago favorite with Puerto Rican roots. Instead of bread, this sandwich uses crispy fried plantains. It's usually packed with meat, lettuce, tomato, cheese, and garlic sauce.",image:"https://s.yimg.com/ny/api/res/1.2/lMNZvJqF5uJnkG2DdYiFkw--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTY0MDtjZj13ZWJw/https%3A/media.zenfs.com/es/animal_gourmet_468/5fddea209e20ea536d79ed8804e100cf",alt:"Jibarito sandwich made with fried plantains",credit:"Animal Gourmet via Yahoo",source:"https://es-us.vida-estilo.yahoo.com/jibarito-s%C3%A1ndwich-pl%C3%A1tano-sabor-puerto-220044104.html"},
+  {name:"Pollo Chon",description:"One of Papa's signature dishes. It's rotisserie chicken seasoned with a special blend that gives it that familiar, savory lechón flavor.",image:"https://www.masterbuilt.com/cdn/shop/articles/CAC_Master_Roti_Chicken_2_jpg.jpg?v=1759844452",alt:"Golden rotisserie chicken",credit:"Masterbuilt",source:"https://www.masterbuilt.com/blogs/recipes/pollo-asado-al-rotisserie-puerto-rican-rotisserie-chicken"},
+  {name:"Tostones",description:"Green plantains sliced, smashed and fried until golden and crispy.",image:"https://www.elnuevodia.com/resizer/v2/WQM7B24YJZA7DJ7WEOL4WK5GYY.jpg?auth=6b82dd3cc83fce0f790ba8b80f2c6acd3da4934938901f859bc0c9f843e48968&focal=3053%2C2032&height=717&quality=75&width=1200",alt:"A plate of golden fried tostones",credit:"El Nuevo Día",source:"https://www.elnuevodia.com/gastronomia/restaurantes/notas/crean-recetario-boricua-inspirado-en-el-super-bowl-de-bad-bunny/"},
+  {name:"Chuletas Fritas",description:"Fried pork chops seasoned and marinated with garlic, herbs, sofrito and other Puerto Rican spices.",image:"https://thenovicechefblog.com/wp-content/uploads/2022/09/Chuleta-Frita-8-768x1152.jpeg",alt:"Puerto Rican fried pork chops",credit:"The Novice Chef",source:"https://thenovicechefblog.com/chuleta-frita-recipe-puerto-rican-pork-chops/"},
+  {name:"Yuca",description:"Yuca, also known as cassava, is a root vegetable with a soft, slightly chewy texture when cooked. It's delicious served with garlic sauce or sautéed onions.",image:"https://enmicocina.com/_next/image?q=60&url=%2Fapi%2Fmedia%2Ffile%2Fyuca-al-mojo.jpg&w=1200",alt:"Yuca al mojo with garlic sauce and onions",credit:"En mi cocina",source:"https://enmicocina.com/recetas/yuca-al-mojo"}
 ];
-const canvas=document.getElementById("wheel"),ctx=canvas.getContext("2d");
-const cx=350,cy=350,radius=330,slice=Math.PI*2/dishes.length;
-let rotation=0,spinning=false;
-function drawWheel(){
-ctx.clearRect(0,0,700,700);
-dishes.forEach((dish,i)=>{
-const start=rotation+i*slice-Math.PI/2,end=start+slice;
-ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,radius,start,end);ctx.closePath();
-ctx.fillStyle=dish.color;ctx.fill();ctx.lineWidth=5;ctx.strokeStyle="#f8fbff";ctx.stroke();
-ctx.save();ctx.translate(cx,cy);ctx.rotate(start+slice/2);ctx.textAlign="right";
-ctx.fillStyle=dish.color==="#ffffff"?"#0b3a75":"#ffffff";ctx.font="bold 25px Arial";
-const words=dish.name.split(" ");
-if(words.length>1&&dish.name.length>13){const cut=Math.ceil(words.length/2);ctx.fillText(words.slice(0,cut).join(" "),radius-28,-8);ctx.fillText(words.slice(cut).join(" "),radius-28,22)}
-else ctx.fillText(dish.name,radius-28,8);
-ctx.restore();
-});
-}
+const wheel=document.getElementById("wheel"),nameEl=document.getElementById("dish-name"),descEl=document.getElementById("description"),buttonsEl=document.getElementById("dish-buttons");
+let rotation=0;
 function showDish(index){
-document.getElementById("dish-title").textContent=dishes[index].name;
-const p=document.getElementById("dish-description");p.textContent=dishes[index].description;p.classList.remove("prompt");
+  const dish=dishes[index];nameEl.textContent=dish.name;descEl.textContent=dish.description;
+  const photo=document.getElementById("dish-photo");photo.src=dish.image;photo.alt=dish.alt;
+  document.getElementById("photo-credit").innerHTML=`Photo: <a href="${dish.source}" target="_blank" rel="noopener noreferrer">${dish.credit}</a>`;
+  [...buttonsEl.children].forEach((button,i)=>button.classList.toggle("active",i===index));
 }
-function spin(){
-if(spinning)return;spinning=true;
-const start=rotation,extra=Math.PI*2*(4+Math.random()*3)+Math.random()*Math.PI*2,duration=3800,startTime=performance.now();
-function animate(now){
-const t=Math.min((now-startTime)/duration,1),ease=1-Math.pow(1-t,4);
-rotation=start+extra*ease;drawWheel();
-if(t<1)requestAnimationFrame(animate);
-else{spinning=false;const normalized=((Math.PI*2-(rotation%(Math.PI*2)))%(Math.PI*2));showDish(Math.floor(normalized/slice)%dishes.length)}
-}
-requestAnimationFrame(animate);
-}
-document.getElementById("spin").addEventListener("click",spin);
-document.querySelectorAll(".dish-list button").forEach(btn=>btn.addEventListener("click",()=>showDish(Number(btn.dataset.index))));
-drawWheel();
+dishes.forEach((dish,index)=>{const button=document.createElement("button");button.type="button";button.textContent=dish.name;button.addEventListener("click",()=>showDish(index));buttonsEl.appendChild(button)});
+document.getElementById("spin").addEventListener("click",()=>{
+  const index=Math.floor(Math.random()*dishes.length),centerAngle=30+index*60,target=(360-centerAngle)%360,current=rotation%360,extra=(target-current+360)%360;
+  rotation+=1440+extra;wheel.style.transform=`rotate(${rotation}deg)`;showDish(index);
+});
 </script>
 </body>
 </html>
