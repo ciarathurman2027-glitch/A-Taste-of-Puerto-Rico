@@ -31,16 +31,16 @@ nav a:hover{color:var(--red)}
 .section-heading p{color:var(--muted);line-height:1.65;margin:0}
 .explore-layout{display:grid;grid-template-columns:minmax(280px,1fr) minmax(300px,.92fr);gap:44px;align-items:center}
 .wheel-area{text-align:center}
-.wheel-wrap{width:min(78vw,460px);aspect-ratio:1;margin:0 auto;position:relative}
+.wheel-wrap{width:min(78vw,460px);aspect-ratio:1;margin:0 auto;position:relative;container-type:inline-size}
 .wheel{width:100%;height:100%;border-radius:50%;border:9px solid var(--blue);background:conic-gradient(var(--red) 0deg 60deg,#fff 60deg 120deg,var(--blue) 120deg 180deg,var(--red) 180deg 240deg,#fff 240deg 300deg,var(--blue) 300deg 360deg);box-shadow:0 15px 35px #0b2b5020;position:relative;overflow:hidden;transition:transform 4s cubic-bezier(.12,.75,.12,1)}
-.wheel:after{content:"";position:absolute;left:50%;top:50%;width:18%;height:18%;transform:translate(-50%,-50%);background:#fff;border:6px solid var(--red);border-radius:50%;box-shadow:0 2px 8px #0002}
-.slice-label{position:absolute;left:50%;top:50%;width:42%;transform-origin:0 0;font:bold clamp(10px,1.6vw,15px)/1.15 Arial,sans-serif;text-align:center;color:var(--ink);text-shadow:0 1px 0 #ffffffb0}
-.slice-label:nth-child(1){transform:rotate(30deg) translate(18px,-50%)}
-.slice-label:nth-child(2){transform:rotate(90deg) translate(18px,-50%)}
-.slice-label:nth-child(3){transform:rotate(150deg) translate(18px,-50%)}
-.slice-label:nth-child(4){transform:rotate(210deg) translate(18px,-50%)}
-.slice-label:nth-child(5){transform:rotate(270deg) translate(18px,-50%)}
-.slice-label:nth-child(6){transform:rotate(330deg) translate(18px,-50%)}
+.wheel:after{content:"";position:absolute;left:50%;top:50%;width:18%;height:18%;transform:translate(-50%,-50%);background:#fff;border:6px solid var(--red);border-radius:50%;box-shadow:0 2px 8px #0002;z-index:3;pointer-events:none}
+.slice-label{position:absolute;left:50%;top:50%;width:30%;min-height:34px;display:flex;align-items:center;justify-content:center;transform-origin:center;font:bold clamp(10px,1.55vw,14px)/1.12 Arial,sans-serif;text-align:center;color:#fff;text-shadow:0 1px 3px #0007;z-index:2;pointer-events:none}
+.slice-label:nth-child(1){transform:translate(-50%,-50%) rotate(30deg) translateY(-31cqw) rotate(-30deg)}
+.slice-label:nth-child(2){color:var(--ink);text-shadow:none;transform:translate(-50%,-50%) rotate(90deg) translateY(-31cqw) rotate(-90deg)}
+.slice-label:nth-child(3){transform:translate(-50%,-50%) rotate(150deg) translateY(-31cqw) rotate(-150deg)}
+.slice-label:nth-child(4){transform:translate(-50%,-50%) rotate(210deg) translateY(-31cqw) rotate(-210deg)}
+.slice-label:nth-child(5){color:var(--ink);text-shadow:none;transform:translate(-50%,-50%) rotate(270deg) translateY(-31cqw) rotate(-270deg)}
+.slice-label:nth-child(6){transform:translate(-50%,-50%) rotate(330deg) translateY(-31cqw) rotate(-330deg)}
 .pointer{position:absolute;z-index:2;top:-7px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid var(--red);filter:drop-shadow(0 2px 2px #0003)}
 button{cursor:pointer;border:0;border-radius:999px;background:var(--red);color:#fff;padding:13px 25px;font-weight:800;font-size:.92rem;box-shadow:0 5px 14px #ed1c2430}
 button:hover{background:#bd1725}
@@ -123,7 +123,7 @@ footer{background:#102d50;color:#dce5ef;text-align:center;padding:26px 16px;font
       <article class="details" aria-live="polite">
         <div class="eyebrow">A dish to discover</div>
         <h3 id="dish-name">Choose a dish</h3>
-        <img class="dish-photo" id="dish-photo" src="https://s3.us-east-2.amazonaws.com/pfimg1/013/49/36/49360625730f898f174b18afe3b7bc11_500x500.jpg" alt="Arroz con gandules, Puerto Rican rice with pigeon peas">
+        <img class="dish-photo" id="dish-photo" src="images/arroz-con-gandules-photo.jpg" alt="Arroz con gandules, Puerto Rican rice with pigeon peas">
         <p class="photo-credit" id="photo-credit">Photo: <a href="https://www.punchfork.com/recipe/Arroz-Con-Gandules-Puerto-Rican-Rice-with-Pigeon-Peas-Serious-Eats" target="_blank" rel="noopener noreferrer">Punchfork</a></p>
         <p id="description">Spin the wheel or select one of the dishes below to learn a little more about it.</p>
       </article>
@@ -155,7 +155,7 @@ footer{background:#102d50;color:#dce5ef;text-align:center;padding:26px 16px;font
       <p class="byline">By CiCi Thurman</p>
     </header>
 
-    <img class="lead-photo" src="images/humboldt-park-flags.jpeg" alt="The red steel Puerto Rican flags sculpture arches over a street in Humboldt Park, Chicago.">
+    <img class="lead-photo" src="images/humboldt-park-flags.jpeg" alt="The Puerto Rican flag sculpture along Division Street in Humboldt Park, Chicago.">
     <p class="caption">The Puerto Rican flag sculpture is a landmark in Humboldt Park, a neighborhood with deep Puerto Rican roots. Photo by CiCi Thurman.</p>
 
     <div class="article-body">
@@ -196,19 +196,19 @@ footer{background:#102d50;color:#dce5ef;text-align:center;padding:26px 16px;font
 
 <script>
 const dishes = [
-  {name:"Arroz con Gandules",description:"A Puerto Rican staple made with rice, pigeon peas, and a mix of seasonings.",image:"https://s3.us-east-2.amazonaws.com/pfimg1/013/49/36/49360625730f898f174b18afe3b7bc11_500x500.jpg",alt:"Arroz con gandules, Puerto Rican rice with pigeon peas",credit:"Punchfork",source:"https://www.punchfork.com/recipe/Arroz-Con-Gandules-Puerto-Rican-Rice-with-Pigeon-Peas-Serious-Eats"},
-  {name:"Jibarito",description:"A Chicago favorite with Puerto Rican roots. Instead of bread, this sandwich uses crispy fried plantains. It's usually packed with meat, lettuce, tomato, cheese, and garlic sauce.",image:"https://s.yimg.com/ny/api/res/1.2/lMNZvJqF5uJnkG2DdYiFkw--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTY0MDtjZj13ZWJw/https%3A/media.zenfs.com/es/animal_gourmet_468/5fddea209e20ea536d79ed8804e100cf",alt:"Jibarito sandwich made with fried plantains",credit:"Animal Gourmet via Yahoo",source:"https://es-us.vida-estilo.yahoo.com/jibarito-s%C3%A1ndwich-pl%C3%A1tano-sabor-puerto-220044104.html"},
-  {name:"Pollo Chon",description:"One of Papa's signature dishes. It's rotisserie chicken seasoned with a special blend that gives it that familiar, savory lechón flavor.",image:"https://www.masterbuilt.com/cdn/shop/articles/CAC_Master_Roti_Chicken_2_jpg.jpg?v=1759844452",alt:"Golden rotisserie chicken",credit:"Masterbuilt",source:"https://www.masterbuilt.com/blogs/recipes/pollo-asado-al-rotisserie-puerto-rican-rotisserie-chicken"},
-  {name:"Tostones",description:"Green plantains sliced, smashed and fried until golden and crispy.",image:"https://www.elnuevodia.com/resizer/v2/WQM7B24YJZA7DJ7WEOL4WK5GYY.jpg?auth=6b82dd3cc83fce0f790ba8b80f2c6acd3da4934938901f859bc0c9f843e48968&focal=3053%2C2032&height=717&quality=75&width=1200",alt:"A plate of golden fried tostones",credit:"El Nuevo Día",source:"https://www.elnuevodia.com/gastronomia/restaurantes/notas/crean-recetario-boricua-inspirado-en-el-super-bowl-de-bad-bunny/"},
-  {name:"Chuletas Fritas",description:"Fried pork chops seasoned and marinated with garlic, herbs, sofrito and other Puerto Rican spices.",image:"https://thenovicechefblog.com/wp-content/uploads/2022/09/Chuleta-Frita-8-768x1152.jpeg",alt:"Puerto Rican fried pork chops",credit:"The Novice Chef",source:"https://thenovicechefblog.com/chuleta-frita-recipe-puerto-rican-pork-chops/"},
-  {name:"Yuca",description:"Yuca, also known as cassava, is a root vegetable with a soft, slightly chewy texture when cooked. It's delicious served with garlic sauce or sautéed onions.",image:"https://enmicocina.com/_next/image?q=60&url=%2Fapi%2Fmedia%2Ffile%2Fyuca-al-mojo.jpg&w=1200",alt:"Yuca al mojo with garlic sauce and onions",credit:"En mi cocina",source:"https://enmicocina.com/recetas/yuca-al-mojo"}
+  {name:"Arroz con Gandules",description:"A Puerto Rican staple made with rice, pigeon peas, and a mix of seasonings.",image:"images/arroz-con-gandules-photo.jpg",alt:"Arroz con gandules, Puerto Rican rice with pigeon peas",credit:"Punchfork",source:"https://www.punchfork.com/recipe/Arroz-Con-Gandules-Puerto-Rican-Rice-with-Pigeon-Peas-Serious-Eats"},
+  {name:"Jibarito",description:"A Chicago favorite with Puerto Rican roots. Instead of bread, this sandwich uses crispy fried plantains. It's usually packed with meat, lettuce, tomato, cheese, and garlic sauce.",image:"images/jibarito-illustrative.png",alt:"Illustrative close-up of a jibarito sandwich made with golden fried plantains, steak, lettuce, tomato and sauce",credit:"Illustrative image",source:""},
+  {name:"Pollo Chon",description:"One of Papa's signature dishes. It's rotisserie chicken seasoned with a special blend that gives it that familiar, savory lechón flavor.",image:"images/pollo-chon-rotisserie-chicken.jpeg",alt:"Golden rotisserie chicken",credit:"Masterbuilt",source:"https://www.masterbuilt.com/blogs/recipes/pollo-asado-al-rotisserie-puerto-rican-rotisserie-chicken"},
+  {name:"Tostones",description:"Green plantains sliced, smashed and fried until golden and crispy.",image:"images/tostones-photo.jpg",alt:"A plate of golden fried tostones",credit:"El Nuevo Día",source:"https://www.elnuevodia.com/gastronomia/restaurantes/notas/crean-recetario-boricua-inspirado-en-el-super-bowl-de-bad-bunny/"},
+  {name:"Chuletas Fritas",description:"Fried pork chops seasoned and marinated with garlic, herbs, sofrito and other Puerto Rican spices.",image:"images/chuletas-fritas-photo.jpg",alt:"Puerto Rican fried pork chops",credit:"The Novice Chef",source:"https://thenovicechefblog.com/chuleta-frita-recipe-puerto-rican-pork-chops/"},
+  {name:"Yuca",description:"Yuca, also known as cassava, is a root vegetable with a soft, slightly chewy texture when cooked. It's delicious served with garlic sauce or sautéed onions.",image:"images/yuca-photo.jpg",alt:"Yuca al mojo with garlic sauce and onions",credit:"En mi cocina",source:"https://enmicocina.com/recetas/yuca-al-mojo"}
 ];
 const wheel=document.getElementById("wheel"),nameEl=document.getElementById("dish-name"),descEl=document.getElementById("description"),buttonsEl=document.getElementById("dish-buttons");
 let rotation=0;
 function showDish(index){
   const dish=dishes[index];nameEl.textContent=dish.name;descEl.textContent=dish.description;
   const photo=document.getElementById("dish-photo");photo.src=dish.image;photo.alt=dish.alt;
-  document.getElementById("photo-credit").innerHTML=`Photo: <a href="${dish.source}" target="_blank" rel="noopener noreferrer">${dish.credit}</a>`;
+  document.getElementById("photo-credit").innerHTML=dish.source?`Photo: <a href="${dish.source}" target="_blank" rel="noopener noreferrer">${dish.credit}</a>`:`${dish.credit}`;
   [...buttonsEl.children].forEach((button,i)=>button.classList.toggle("active",i===index));
 }
 dishes.forEach((dish,index)=>{const button=document.createElement("button");button.type="button";button.textContent=dish.name;button.addEventListener("click",()=>showDish(index));buttonsEl.appendChild(button)});
